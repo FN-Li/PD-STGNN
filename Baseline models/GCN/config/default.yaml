@@ -1,0 +1,58 @@
+data:
+  # Leave graph caching at its original default (off) for timing comparisons.
+  data_path: data/processed
+  meteorological_stations: 15
+  hydrological_stations: 6
+  node_features:
+  - runoff
+  - precip
+  - temp
+  - humidity
+  - elev
+  - id_1
+  - id_2
+  - id_3
+  - id_4
+  - id_5
+  - id_6
+  # Stored with each graph for compatibility. GCNConv uses x and edge_index only.
+  edge_features:
+  - norm_dist
+  - norm_elev
+  - slope
+  - inv_dist
+  - norm_river_len
+  - is_self
+  # Each forecast uses the full window and targets the following day.
+  time_steps: 15
+  predict_lead_time: 1
+  meteo_to_hydro_connection: custom_file
+  meteo_max_distance_km: 100.0
+  meteo_topology_file: data/raw/meteo_hydro_topology.csv
+  hydro_to_hydro_connection: custom_file
+  hydro_max_distance_km: 200.0
+  hydro_topology_file: data/raw/hydro_hydro_topology.csv
+  # Add self-loops here, once per node. GCNConv does not insert extra loops.
+  add_self_loops: true
+
+model:
+  name: GCN
+  hidden_channels: 128
+  dropout: 0.2
+  num_layers: 2
+
+train:
+  epochs: 500
+  batch_size: 32
+  learning_rate: 6.02e-4
+  weight_decay: 1.57e-5
+  use_gpu: true
+  log_interval: 50
+  early_stopping_patience: 80
+  max_grad_norm: 1.0
+
+# Split aligned dates chronologically before constructing windows.
+split_ratio:
+  train: 0.7
+  val: 0.15
+  test: 0.15

@@ -1,0 +1,28 @@
+# Station order, features, lead time and splits are determined during preprocessing.
+data:
+  data_path: data/processed
+  meteorological_stations: 15
+  hydrological_stations: 6
+  node_features: [runoff, precip, temp, humidity, elev, id_1, id_2, id_3, id_4, id_5, id_6]
+  predict_lead_time: 1
+
+model:
+  hidden_size: 128
+  dropout: 0.1
+  num_layers: 3
+  time_steps: 15
+
+train:
+  epochs: 500
+  batch_size: 64
+  learning_rate: 2.65e-3
+  weight_decay: 2.47e-5
+  use_gpu: true
+  log_interval: 50
+  early_stopping_patience: 80
+  max_grad_norm: 1.0
+
+split_ratio:
+  train: 0.7
+  val: 0.15
+  test: 0.15

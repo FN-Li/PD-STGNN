@@ -1,0 +1,57 @@
+data:
+  data_path: data/processed
+  meteorological_stations: 15
+  hydrological_stations: 6
+  node_features:
+  - runoff
+  - precip
+  - temp
+  - humidity
+  - elev
+  - id_1
+  - id_2
+  - id_3
+  - id_4
+  - id_5
+  - id_6
+  # The graph stores these attributes. GATConv uses only node features and edge indices.
+  edge_features:
+  - norm_dist
+  - norm_elev
+  - slope
+  - inv_dist
+  - norm_river_len
+  - is_self
+  # Input window and forecast lead in steps on the shared daily calendar.
+  time_steps: 15
+  predict_lead_time: 1
+  meteo_to_hydro_connection: custom_file
+  meteo_max_distance_km: 100.0
+  meteo_topology_file: data/raw/meteo_hydro_topology.csv
+  hydro_to_hydro_connection: custom_file
+  hydro_max_distance_km: 200.0
+  hydro_topology_file: data/raw/hydro_hydro_topology.csv
+  add_self_loops: true
+
+model:
+  name: GAT
+  hidden_channels: 256
+  dropout: 0.1
+  num_layers: 3
+  heads: 2
+
+train:
+  epochs: 500
+  batch_size: 32
+  learning_rate: 1.90e-4
+  weight_decay: 1.35e-5
+  use_gpu: true
+  log_interval: 50
+  early_stopping_patience: 80
+  max_grad_norm: 1.0
+
+# Split the aligned daily rows before constructing windows.
+split_ratio:
+  train: 0.7
+  val: 0.15
+  test: 0.15

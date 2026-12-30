@@ -1,0 +1,10 @@
+# Dependencies for the five baseline models
+# Python 3.11.9
+
+torch==2.7.1
+torch-geometric==2.7.0
+numpy==2.3.3
+pandas==2.3.3
+PyYAML==6.0.3
+openpyxl==3.1.5
+optuna==4.6.0
