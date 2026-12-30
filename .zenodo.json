@@ -1,0 +1,16 @@
+{
+  "title": "PD-STGNN: A Physics-Informed Dynamic Spatiotemporal Graph Neural Network for Multi-Station Streamflow Forecasting",
+  "creators": [
+    {
+      "name": "Li, Fengnian",
+      "affiliation": "Xi'an University of Technology"
+    }
+  ],
+  "description": "This release includes PD-STGNN and five baseline models (LSTM, GCN, ECC, GAT, and GAT+LSTM) for one-day-ahead streamflow forecasting in the Weihe River Basin, China. Five days of hydrological and meteorological observations illustrate the input formats. The MIT License covers only the original source code. The sample data remain subject to the terms of their respective providers.",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "mit",
+  "language": "eng",
+  "keywords": ["streamflow forecasting", "graph neural networks", "edge-conditioned convolution", "spatial heterogeneity"]
+}
