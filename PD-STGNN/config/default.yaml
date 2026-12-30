@@ -1,0 +1,70 @@
+
+data:
+  data_path: "data/processed"
+  # Match both counts to the station metadata. Meteorological nodes come first.
+  meteorological_stations: 15
+  hydrological_stations: 6
+  # Keep one ID channel per hydrological station at the end of this list, in metadata order.
+  node_features:
+    - runoff
+    - precip
+    - temp
+    - humidity
+    - elev
+    - id_1
+    - id_2
+    - id_3
+    - id_4
+    - id_5
+    - id_6
+  # This list defines the column order of edge_attr.
+  # Preserve it when loading a trained model.
+  edge_features:
+    - norm_dist_euclidean
+    - norm_dist_river
+    - norm_elev
+    - atmo_slope
+    - river_slope
+    - inv_dist
+    - is_meteo_to_hydro
+    - is_hydro_to_hydro
+    - is_self
+    - has_real_river_info
+    - is_direct_reach
+    - norm_hop_count
+  # time_steps sets the input window length.
+  # predict_lead_time counts steps from the end of the window along the dates shared by both datasets.
+  time_steps: 15
+  predict_lead_time: 1
+
+  meteo_topology_file: data/raw/meteo_hydro_topology.csv
+  hydro_topology_file: data/raw/hydro_hydro_topology.csv
+
+  # Use this divisor for geographic distances in km.
+  # Scale river lengths separately using the topology table.
+  distance_normalization_km: 200.0
+
+  add_self_loops: true
+
+model:
+  hidden_channels: 128
+  edge_mlp_hidden: [64, 128]
+  gate_mlp_hidden: [64]
+  dropout: 0.5
+  num_layers: 2 # num_layers controls the ECC stack. The model defines a single LSTM layer separately.
+  lstm_hidden_size: 256
+
+train:
+  epochs: 500
+  batch_size: 64
+  learning_rate: 2.74e-4
+  weight_decay: 1.23e-5
+  use_gpu: true
+  log_interval: 50
+  early_stopping_patience: 80
+  max_grad_norm: 1.0
+
+split_ratio:
+  train: 0.70
+  val: 0.15
+  test: 0.15

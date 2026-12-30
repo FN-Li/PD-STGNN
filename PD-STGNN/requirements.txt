@@ -1,0 +1,16 @@
+# PD-STGNN direct dependencies for Python 3.11.9
+# Install PyTorch first using the GPU or CPU instructions in README.md.
+# The reference build was torch 2.7.1+cu118 (CUDA 11.8).
+
+# Model and graph operations
+torch==2.7.1
+torch-geometric==2.7.0
+
+# Data processing, configuration and Excel output
+numpy==2.3.3
+pandas==2.3.3
+PyYAML==6.0.3
+openpyxl==3.1.5
+
+# Hyperparameter search (tune.py only)
+optuna==4.6.0
